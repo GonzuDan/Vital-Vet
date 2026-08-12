@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Veterinaria Vital Vet - Cuidado, salud y bienestar para tus mascotas.">
+  <title>Veterinaria Vital Vet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#197d63; --mint:#e9f8f1; --dark:#173c35; --cream:#fffaf2;
+      --orange:#f4a340; --white:#fff; --shadow:0 12px 35px rgba(23,60,53,.12);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Nunito',sans-serif;color:var(--dark);background:var(--cream);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,250,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid #e8eee9}
+    .nav{max-width:1150px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;color:var(--green)}
+    .logo{width:43px;height:43px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-size:23px}
+    nav{display:flex;gap:24px;font-weight:700;font-size:.95rem}
+    nav a:hover{color:var(--green)}
+    .btn{display:inline-block;border:0;border-radius:13px;padding:12px 19px;background:var(--green);color:#fff;font-weight:800;cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(25,125,99,.25)}
+    .hero{max-width:1150px;margin:auto;padding:75px 22px 70px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+    .eyebrow{color:var(--green);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    h1{font-size:clamp(2.6rem,6vw,4.7rem);line-height:1.03;margin-bottom:20px}
+    h1 span{color:var(--green)}
+    .hero p{font-size:1.15rem;color:#526760;max-width:590px;margin-bottom:28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn.alt{background:#fff;color:var(--green);border:2px solid #d8e9e1}
+    .pet-card{background:var(--mint);border-radius:35px;padding:28px;box-shadow:var(--shadow);position:relative;min-height:390px;display:flex;align-items:center;justify-content:center}
+    .pet-art{font-size:170px;filter:drop-shadow(0 15px 12px rgba(23,60,53,.15))}
+    .badge{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;font-weight:800;box-shadow:var(--shadow)}
+    .badge.one{top:25px;left:20px}.badge.two{bottom:25px;right:20px}
+    section{padding:72px 22px}
+    .section-inner{max-width:1150px;margin:auto}
+    .section-title{text-align:center;margin-bottom:38px}
+    .section-title h2{font-size:2.35rem;margin-bottom:8px}
+    .section-title p{color:#687a74}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{background:#fff;border-radius:22px;padding:27px;box-shadow:var(--shadow);border:1px solid #edf2ee}
+    .icon{font-size:36px;margin-bottom:12px}.card h3{margin-bottom:8px}.card p{color:#667670}
+    .about{background:var(--mint)}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}
+    .about-box{background:#fff;border-radius:30px;padding:35px;box-shadow:var(--shadow);font-size:5rem;text-align:center}
+    .about h2{font-size:2.35rem;margin-bottom:15px}.about p{color:#5d7069;margin-bottom:18px}
+    .checks{display:grid;gap:10px;font-weight:700}.checks div::before{content:"✓";color:var(--green);margin-right:9px}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}
+    .contact-info{background:var(--green);color:white;border-radius:26px;padding:32px}
+    .contact-info h2{font-size:2rem;margin-bottom:15px}.contact-info p{opacity:.9;margin:10px 0 20px}
+    .contact-item{margin:16px 0}.contact-item strong{display:block}
+    form{background:#fff;padding:30px;border-radius:26px;box-shadow:var(--shadow)}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label{font-weight:800;font-size:.9rem}.field{display:flex;flex-direction:column;gap:6px}
+    input,textarea,select{font:inherit;padding:12px 14px;border:1px solid #dce7e2;border-radius:11px;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #dff2ea}
+    textarea{min-height:120px;resize:vertical}.full{grid-column:1/-1}
+    footer{background:#173c35;color:#dcece7;text-align:center;padding:30px 20px}
+    .footer-brand{font-size:1.25rem;font-weight:800;color:#fff;margin-bottom:6px}
+    .notice{margin-top:14px;font-size:.85rem;opacity:.8}
+    #message{display:none;margin-top:15px;padding:12px;border-radius:10px;background:#e9f8f1;color:var(--green);font-weight:800}
+    @media(max-width:800px){
+      nav{display:none}.hero,.about-grid,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}
+      .hero{padding-top:45px}.pet-card{min-height:300px}.fields{grid-template-columns:1fr}.full{grid-column:auto}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#inicio"><span class="logo">🐾</span> Vital Vet</a>
+    <nav>
+      <a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="#contacto">Cita</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div>
+      <div class="eyebrow">Clínica veterinaria</div>
+      <h1>Amor y cuidado para sus <span>mejores amigos.</span></h1>
+      <p>En Veterinaria Vital Vet cuidamos la salud y el bienestar de tus mascotas con atención cercana, profesional y llena de cariño.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contacto">Agendar una cita</a>
+        <a class="btn alt" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="pet-card">
+      <div class="badge one">❤️ Atención con cariño</div>
+      <div class="pet-art">🐶</div>
+      <div class="badge two">🩺 Equipo profesional</div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>Nuestros servicios</h2>
+        <p>Todo lo que tu mascota necesita en un solo lugar.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="icon">🩺</div><h3>Consulta general</h3><p>Evaluaciones preventivas y atención veterinaria para perros y gatos.</p></article>
+        <article class="card"><div class="icon">💉</div><h3>Vacunación</h3><p>Programas de vacunación y seguimiento para mantener sus defensas al día.</p></article>
+        <article class="card"><div class="icon">🦷</div><h3>Salud dental</h3><p>Revisión y orientación para cuidar la higiene y salud bucal de tu mascota.</p></article>
+        <article class="card"><div class="icon">🔬</div><h3>Laboratorio</h3><p>Apoyo diagnóstico mediante pruebas veterinarias seleccionadas.</p></article>
+        <article class="card"><div class="icon">✂️</div><h3>Estética</h3><p>Baño, higiene y cuidados básicos para que tu mascota se sienta genial.</p></article>
+        <article class="card"><div class="icon">🚑</div><h3>Atención prioritaria</h3><p>Orientación para situaciones que requieren valoración veterinaria rápida.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="nosotros">
+    <div class="section-inner about-grid">
+      <div class="about-box">🐱🐶<br><small style="font-size:1.1rem;font-weight:800">Vital Vet</small></div>
+      <div>
+        <div class="eyebrow">Sobre nosotros</div>
+        <h2>Una veterinaria pensada para toda la familia.</h2>
+        <p>Vital Vet es una empresa ficticia creada como ejemplo de sitio web para una clínica veterinaria moderna. Nuestra misión es representar un espacio confiable, cálido y profesional dedicado al bienestar animal.</p>
+        <div class="checks">
+          <div>Atención personalizada</div><div>Ambiente amigable</div><div>Prevención y educación para tutores</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="section-inner">
+      <div class="section-title">
+        <h2>Agenda una cita</h2>
+        <p>Completa el formulario y te contactaremos.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Hablemos 🐾</h2>
+          <p>Datos de ejemplo para la empresa ficticia Vital Vet.</p>
+          <div class="contact-item"><strong>📍 Dirección</strong>Av. Bienestar Animal #123</div>
+          <div class="contact-item"><strong>📞 Teléfono</strong>+507 6000-0000</div>
+          <div class="contact-item"><strong>✉️ Correo</strong>hola@vitalvet.example</div>
+          <div class="contact-item"><strong>🕒 Horario</strong>Lun–Vie: 8:00 a.m.–6:00 p.m.<br>Sáb: 9:00 a.m.–2:00 p.m.</div>
+        </div>
+        <form id="appointmentForm">
+          <div class="fields">
+            <div class="field"><label for="name">Nombre</label><input id="name" required placeholder="Tu nombre"></div>
+            <div class="field"><label for="phone">Teléfono</label><input id="phone" required placeholder="6000-0000"></div>
+            <div class="field"><label for="pet">Mascota</label><input id="pet" required placeholder="Nombre de tu mascota"></div>
+            <div class="field"><label for="service">Servicio</label><select id="service"><option>Consulta general</option><option>Vacunación</option><option>Salud dental</option><option>Estética</option><option>Otro</option></select></div>
+            <div class="field full"><label for="messageText">Mensaje</label><textarea id="messageText" placeholder="Cuéntanos qué necesita tu mascota..."></textarea></div>
+            <div class="full"><button class="btn" type="submit">Solicitar cita</button><div id="message">¡Solicitud enviada! Esta demostración no envía datos reales.</div></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-brand">🐾 Veterinaria Vital Vet</div>
+  <div>Salud, cuidado y cariño para quienes hacen la vida más feliz.</div>
+  <div class="notice">Sitio web ficticio creado con fines educativos/demostrativos.</div>
+</footer>
+
+<script>
+  document.getElementById('appointmentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('message').style.display = 'block';
+    this.reset();
+  });
+</script>
+</body>
+</html>
